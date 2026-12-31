@@ -25,8 +25,9 @@ while True:
     print("3. Exit")
     print("4. Mark task as done")
     print("5. Delete task")
+    print("6. Edit task")
 
-    choice = input("Choose (1/2/3/4/5): ").strip()
+    choice = input("Choose (1/2/3/4/5/6): ").strip()
 
     if choice == "1":
         task = input("Enter task: ").strip()
@@ -82,5 +83,28 @@ while True:
                     print("Invalid task number.")
             else:
                 print("Please enter a valid number.")
+    elif choice == "6":
+        if not tasks:
+            print("No tasks to edit.")
+        else:
+            for i, item in enumerate(tasks, start=1):
+                status = "Done" if item["done"] else "Pending"
+                print(f"{i}. [{status}] {item['title']}")
+            num_text = input("Enter task number to edit: ").strip()
+            if num_text.isdigit():
+                idx = int(num_text) - 1
+                if 0 <= idx < len(tasks):
+                    new_title = input("Enter new task title: ").strip()
+                    if new_title:
+                        old_title = tasks[idx]["title"]
+                        tasks[idx]["title"] = new_title
+                        save_tasks(tasks)
+                        print(f"Updated '{old_title}' to '{new_title}' and saved!")
+                    else:
+                        print("Empty title not saved.")
+                else:
+                    print("Invalid task number.")
+            else:
+                print("Please enter a valid number.")
     else:
-        print("Invalid choice. Enter 1, 2, 3, 4, or 5.")
+        print("Invalid choice. Enter 1, 2, 3, 4, 5, or 6.")
