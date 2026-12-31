@@ -26,8 +26,9 @@ while True:
     print("4. Mark task as done")
     print("5. Delete task")
     print("6. Edit task")
+    print("7. Clear completed tasks")
 
-    choice = input("Choose (1/2/3/4/5/6): ").strip()
+    choice = input("Choose (1/2/3/4/5/6/7): ").strip()
 
     if choice == "1":
         task = input("Enter task: ").strip()
@@ -106,5 +107,14 @@ while True:
                     print("Invalid task number.")
             else:
                 print("Please enter a valid number.")
+    elif choice == "7":
+        remaining = [item for item in tasks if not item["done"]]
+        removed_count = len(tasks) - len(remaining)
+        if removed_count == 0:
+            print("No completed tasks to clear.")
+        else:
+            tasks = remaining
+            save_tasks(tasks)
+            print(f"Cleared {removed_count} completed task(s) and saved!")
     else:
-        print("Invalid choice. Enter 1, 2, 3, 4, 5, or 6.")
+        print("Invalid choice. Enter 1, 2, 3, 4, 5, 6, or 7.")
